@@ -141,18 +141,21 @@ def _row(r):
 
 def test_sweep_over_n_with_a_growing_spread():
     rows = [_row(r) for r in E.sweep_n(0.2)]
-    assert rows == pytest.approx([
+    expected = [
         (2, 58.49, 58.40, 58.58, 0.09, 0.09, 58.49, 58.58), (3, 60.93, 60.58, 61.13, 0.35, 0.20, 61.04, 61.08), (4, 62.14, 61.43, 62.77, 0.71, 0.62, 62.37, 62.46),
         (5, 63.56, 62.17, 64.90, 1.40, 1.33, 63.95, 64.03), (6, 64.53, 62.00, 66.76, 2.53, 2.23, 65.13, 65.24), (7, 65.50, 61.48, 68.99, 4.02, 3.49, 66.34, 66.44),
-        (8, 66.26, 60.54, 71.56, 5.72, 5.30, 67.37, 67.49)], abs=1e-9)
+        (8, 66.26, 60.54, 71.56, 5.72, 5.30, 67.37, 67.49)]
+    # neuere pytest-Versionen lehnen pytest.approx über verschachtelte Folgen ab: Zeilen flach vergleichen
+    assert [x for r in rows for x in r] == pytest.approx([x for r in expected for x in r], abs=1e-9)
 
 
 def test_sweep_over_n_with_a_fixed_spread_of_150_elo():
     rows = [_row(r) for r in E.sweep_n(0.2, spread=150.0)]
-    assert rows == pytest.approx([
+    expected = [
         (2, 57.88, 57.18, 58.58, 0.70, 0.70, 57.88, 58.58), (3, 60.76, 59.70, 61.49, 1.05, 0.73, 60.99, 61.08), (4, 62.14, 61.43, 62.77, 0.71, 0.62, 62.37, 62.46),
         (5, 63.76, 63.11, 64.35, 0.65, 0.59, 63.98, 64.03), (6, 64.96, 64.33, 65.52, 0.64, 0.55, 65.20, 65.24), (7, 66.17, 65.57, 66.70, 0.60, 0.53, 66.41, 66.44),
-        (8, 67.22, 66.63, 67.73, 0.59, 0.51, 67.47, 67.49)], abs=1e-9)
+        (8, 67.22, 66.63, 67.73, 0.59, 0.51, 67.47, 67.49)]
+    assert [x for r in rows for x in r] == pytest.approx([x for r in expected for x in r], abs=1e-9)
     losses = [r[4] for r in rows]
     assert losses[2:] == sorted(losses[2:], reverse=True) and losses[2] > losses[-1]          # ab n = 4 fällt der Verlust durch Wissen mit n (0,71 auf 0,59)
 
