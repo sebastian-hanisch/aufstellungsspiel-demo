@@ -101,8 +101,8 @@ st.markdown(
     """
 **Zwei Mannschaften stellen ihre n Spieler auf n Bretter, ohne die Aufstellung der anderen zu kennen: Wie viel ist gutes Aufstellen wert, und was ändern Regeln und Wissen?** Die Demo rechnet das Mannschaftsmatch
 exakt aus den Elo-Zahlen und einem Remisanteil und zeigt drei Dinge. Erstens hängt die Auszahlung nur davon ab, **wer gegen wen** spielt, nicht auf welchem Brett. Zweitens ist bei **freier Aufstellung**
-zufälliges Aufstellen ein Gleichgewicht und der Spielwert das Mittel über alle Paarungen; ein lineares Programm dient nur als Gegenprobe. Drittens verschieben **Wissen** (wer sieht wessen Aufstellung) und **Regeln**
-(nur kleine Abweichungen von der Wertungsreihenfolge) den Wert, bei vier Brettern und den gemessenen Mannschaften, um etwa 0,2 bis 1,7 Prozentpunkte. Der Reiter **Repertoire** zeigt dasselbe Matrixspiel als Eröffnung gegen Gegenvorbereitung.
+zufälliges Aufstellen ein Gleichgewicht und der Spielwert das Mittel über alle Paarungen; ein lineares Programm dient nur als Gegenprobe. Drittens können **Wissen** (wer sieht wessen Aufstellung) und **Regeln**
+(nur kleine Abweichungen von der Wertungsreihenfolge) den Wert verschieben: bei vier Brettern, den gemessenen Mannschaften und den Remisanteilen 0,2 und 0,6 verschiebt Wissen ihn um 0,62 bis 1,73 Prozentpunkte, die Regel in 8 von 12 Fällen um 0,23 bis 0,86 und in 4 gar nicht. Der Reiter **Repertoire** zeigt dasselbe Matrixspiel als Eröffnung gegen Gegenvorbereitung.
 Alles mit erfundenen Mannschaften und Annahmen, keine realen Vereine, keine realen Wertungen.
 
 Weiter unten: **❓ Kernfragen**, die **🔬 Experimente**, **🔍 Gegenprobe**, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
@@ -387,7 +387,7 @@ st.markdown(
 | **Nur der Mannschaftssieg zählt (1, ½, 0)** | Wertet eine Liga nach Brettpunkten, ändert sich die Auszahlung | – |
 | **Beide Seiten wollen die Auszahlung maximieren (Nullsumme)** | Haben Mannschaften andere Ziele (Klassenerhalt, Tabellenstand), ist es kein Nullsummenspiel | `nullsummenspiel-demo` (Matrixspiele), Rauschen oder Verzerrung? (wie groß 1 Prozentpunkt neben dem Zufall ist) |
 | **Die Regel „höchstens 1 Brett Abweichung“ ist erfunden** | Wie die Regeln realer Wettbewerbe aussehen, ist hier nicht geprüft; der Wortlaut echter Regeln ist nicht nachgelesen | – |
-| **Alle n! Paarungen werden aufgezählt (n ≤ 8)** | Für größere n ist die beste Antwort des Wissenden das „Team-Order-Problem“ der Literatur (nur der Abstract gelesen); die Demo zählt nur bis n = 8 auf und sagt zu größeren n nichts | – |
+| **Alle n! Paarungen werden aufgezählt (n ≤ 8)** | Für größere n ist die beste Antwort des Wissenden das „Team-Order-Problem“ der Literatur (Aziz u. a.); die Demo zählt nur bis n = 8 auf und sagt zu größeren n nichts | – |
 """
 )
 
@@ -426,9 +426,9 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(r"Die Wissensstufen sind dann $\max_{\pi_A} \min_{\pi_B} M$ (A zuerst) und $\min_{\pi_B} \max_{\pi_A} M$ (B zuerst).")
     st.markdown(
         r"""
-**Literatur (nur Hinweise, aus Suchergebnissen, nicht im Volltext gelesen).** Hamilton und Romano (1998), Fu, Lu und Pan (2015), Konishi, Pan und Simeonov (2022) und Rehsmann zum Aufstellen von Mannschaften;
-Aziz, Gan, Lisowski und Pourmiri, „The Team Order Problem“ (arXiv 2605.21234, nur der Abstract nach einem Suchausschnitt): die beste Antwort des informierten Gegners ist ein Auswahlproblem dieser Art.
-Der Satz $v = \bar u$ steht hier nach eigener Herleitung und Messung, nicht nach diesen Quellen.
+**Literatur.** K. Konishi, C.-Y. Pan und D. Simeonov (Boston College, Working Paper 1025) geben als Proposition 1 den Satz von Hamilton und Romano (1998; selbst nicht gelesen) wieder: bei ungerader Brettzahl, festen Siegwahrscheinlichkeiten je Paarung und Mehrheitssieg ist gleichverteiltes Aufstellen ein Gleichgewicht, und in jedem Gleichgewicht gewinnt A so oft wie bei ausgelosten Paarungen.
+Die Fassung dieser Demo (auch gerade Brettzahl, Remis, Wertung Sieg + ½ Remis) steht hier nach eigener Herleitung und Messung. Aziz, Gan, Lisowski und Pourmiri, „The Team Order Problem“ (arXiv 2605.21234) behandeln die beste Antwort auf eine bekannte Aufstellung und geben dafür ein Näherungsschema an (für Wahrscheinlichkeiten mit festem Abstand zu 0 und 1).
+Nur aus Suchergebnissen, nicht gelesen: Fu, Lu und Pan (2015) und Rehsmann.
         """
     )
 
